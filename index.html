@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSURFING: El Despertar - Día 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Fondo animado */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .glow-sphere {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: var(--neon-purple);
+            filter: blur(150px);
+            opacity: 0.2;
+            animation: drift 20s infinite alternate;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* Contenedor Principal */
+        #app-container {
+            width: 90%;
+            max-width: 600px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--neon-cyan);
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .phase-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 30%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .step.active {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Estilos de Contenido */
+        .content-area { min-height: 300px; }
+
+        .hidden { display: none; }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-purple);
+            border-radius: 10px;
+            color: white;
+            padding: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 10px;
+        }
+
+        button:hover {
+            background: var(--neon-cyan);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .instruction-card {
+            border-left: 3px solid var(--neon-purple);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #ddd;
+        }
+
+        .timer {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--neon-purple);
+            margin: 20px 0;
+            font-family: 'Orbitron';
+        }
+
+        .final-anchor {
+            background: rgba(0, 243, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed var(--neon-cyan);
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow">
+        <div class="glow-sphere"></div>
+    </div>
+
+    <div id="app-container">
+        <h1>Transurfing: Day 01</h1>
+        
+        <div class="phase-indicator">
+            <div id="s1" class="step active"></div>
+            <div id="s2" class="step"></div>
+            <div id="s3" class="step"></div>
+        </div>
+
+        <div id="phase1" class="content-area">
+            <p class="question">1. ¿Qué sonido ignorado escuchas ahora?</p>
+            <textarea id="ans1" placeholder="Escribe aquí..."></textarea>
+            <p class="question">2. ¿Dónde sientes tensión física justo ahora?</p>
+            <textarea id="ans2" placeholder="Describe la zona..."></textarea>
+            <p class="question">3. ¿Ves a un actor o a un autómata?</p>
+            <textarea id="ans3" placeholder="Sé honesto..."></textarea>
+            <button onclick="goToPhase2()">Siguiente Fase</button>
+        </div>
+
+        <div id="phase2" class="content-area hidden">
+            <h3 style="color:var(--neon-purple)">Técnica: El Guardián</h3>
+            <p>El Guardián es esa parte de ti que no juzga, solo observa. Imagina que acabas de despertar en una butaca de cine: la película es tu vida. </p>
+            <div class="instruction-card">
+                Mira a tu alrededor. No nombres los objetos, solo percibe su existencia. Tú eres el punto de conciencia estático mientras el mundo fluye.
+            </div>
+            <div id="timerDisplay" class="timer">60</div>
+            <button id="startTimerBtn" onclick="startTimer()">Iniciar Meditación de 60s</button>
+            <button id="toPhase3Btn" class="hidden" onclick="goToPhase3()">Continuar al Ancla</button>
+        </div>
+
+        <div id="phase3" class="content-area hidden">
+            <h3 style="color:var(--neon-cyan)">Fase Final: El Ancla de Realidad</h3>
+            <p>Basado en tu estado, tu decreto de poder hoy es:</p>
+            <div class="final-anchor" id="userAnchor"></div>
+            
+            <h3 style="margin-top:30px">Tu Misión (2 horas):</h3>
+            <p id="missionText"></p>
+            
+            <button onclick="location.reload()" style="margin-top:20px; border-color: var(--neon-purple); color: var(--neon-purple);">Reiniciar Ciclo</button>
+        </div>
+    </div>
+
+    <script>
+        let answers = [];
+
+        function goToPhase2() {
+            answers = [
+                document.getElementById('ans1').value,
+                document.getElementById('ans2').value,
+                document.getElementById('ans3').value
+            ];
+            document.getElementById('phase1').classList.add('hidden');
+            document.getElementById('phase2').classList.remove('hidden');
+            document.getElementById('s2').classList.add('active');
+        }
+
+        function startTimer() {
+            let timeLeft = 60;
+            const btn = document.getElementById('startTimerBtn');
+            btn.disabled = true;
+            btn.innerText = "Observando...";
+            
+            const countdown = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timerDisplay').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    document.getElementById('toPhase3Btn').classList.remove('hidden');
+                    btn.classList.add('hidden');
+                    document.getElementById('timerDisplay').innerText = "LUCIDEZ ALCANZADA";
+                    document.getElementById('timerDisplay').style.fontSize = "1.2rem";
+                }
+            }, 1000);
+        }
+
+        function goToPhase3() {
+            document.getElementById('phase2').classList.add('hidden');
+            document.getElementById('phase3').classList.remove('hidden');
+            document.getElementById('s3').classList.add('active');
+
+            const anchor = `“Soy consciente de que escucho ${answers[0] || 'el mundo'} y de que mi cuerpo siente ${answers[1] || 'presencia'}. No soy el sueño, soy quien lo observa.”`;
+            document.getElementById('userAnchor').innerText = anchor;
+
+            const missions = [
+                "Cada vez que cruces una puerta, di mentalmente 'Estoy despierto'.",
+                "Observa a una persona hablar y fíjate en sus gestos como si fuera un personaje de ficción.",
+                "Bebe algo y siente el líquido bajar por tu garganta con atención total."
+            ];
+            document.getElementById('missionText').innerText = missions[Math.floor(Math.random() * missions.length)];
+        }
+    </script>
+</body>
+</html>
